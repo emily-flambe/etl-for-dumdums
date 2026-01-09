@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: llm_observatory
+    database: "{{ env_var('GCP_PROJECT_ID') }}"
+    schema: llm_observatory
+    tables:
+      - name: raw_responses
+        description: Raw LLM responses collected from various providers
+        columns:
+          - name: id
+            description: Unique response identifier
+          - name: collected_at
+            description: Timestamp when the response was collected
+          - name: company
+            description: LLM provider company (e.g., OpenAI, Anthropic)
+          - name: product
+            description: Product name (e.g., ChatGPT, Claude)
+          - name: model
+            description: Model identifier (e.g., gpt-4, claude-3-opus)
+          - name: topic_id
+            description: Unique identifier for the topic
+          - name: topic_name
+            description: Name of the topic being tested
+          - name: topic_category
+            description: Category grouping for topics
+          - name: prompt
+            description: The prompt sent to the LLM
+          - name: response
+            description: The LLM's response text
+          - name: latency_ms
+            description: Response time in milliseconds
+          - name: input_tokens
+            description: Number of tokens in the prompt
+          - name: output_tokens
+            description: Number of tokens in the response
+          - name: error
+            description: Error message if the request failed
+          - name: success
+            description: Whether the request completed successfully
