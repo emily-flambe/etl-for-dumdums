@@ -320,3 +320,9 @@ Sentiment is computed during ETL (in Python `transform()` method), not in dbt. T
 - **Working**: GitHub source syncs PRs, reviews, comments (configure via `ORGANIZATION` and `REPOSITORIES` env vars)
 - **Working**: Oura source syncs sleep, readiness, and activity data
 - **Working**: Hacker News source syncs stories and comments with sentiment analysis (via Cloudflare AI)
+
+## Knowledge Graph (Agent-MCP)
+
+After significant changes (new features, architecture decisions, schema changes), save context to Agent-MCP using `update_project_context`. Use the key prefix `etl-for-dumdums/` (e.g., `etl-for-dumdums/architecture`).
+
+Update existing entries when information changes. Create new keys for new topics. This ensures any agent in any session can retrieve project context via `ask_project_rag`.
