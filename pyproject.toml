@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "ETL jobs for syncing data from various APIs to BigQuery"
 requires-python = ">=3.11"
 dependencies = [
-    "db-dtypes>=1.2.0",
+    "db-dtypes>=1.5.1",
     "dbt-bigquery>=1.9.0",
     "google-cloud-bigquery>=3.0.0",
     "google-cloud-bigquery-storage>=2.35.0",
